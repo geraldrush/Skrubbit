@@ -59,6 +59,23 @@ export const LOCAL_SOURCES: LocalSource[] = [
     urls: ["https://www.musina.gov.za/tenders/request-for-quotations/"],
     match: /\/wp-content\/uploads\/.+\.pdf$/i,
   },
+  {
+    // Sibanye-Stillwater publishes "announcement to tender" notices as PDFs on
+    // its WordPress site (e.g. /wp-content/uploads/2022/02/
+    // Announcement-to-tender-65188.pdf); the bidding itself happens in Coupa,
+    // which has no public feed and only reaches registered, invited suppliers.
+    // The supplier page links the registration forms as PDFs too, so only
+    // tender-like filenames count. Its operations span Gauteng, North West and
+    // the Free State; Gauteng (head office) is used so a Gauteng-ticked profile
+    // hears about them. Confirm on the first sync that the listing page below
+    // actually carries the notices; if they sit on a sub-page ("Available
+    // tenders"), add that URL here.
+    id: "sibanye",
+    department: "Sibanye-Stillwater",
+    province: "Gauteng",
+    urls: ["https://www.sibanyestillwater.com/suppliers/south-africa/"],
+    match: /\/wp-content\/uploads\/.+(?:tender|rfq|rfp|quotation|enquiry).*\.pdf$/i,
+  },
 ];
 
 /** Notices first seen within this many days are new enough to announce. */
